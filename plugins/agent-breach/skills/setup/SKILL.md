@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Connects Codex to Agent Breach. Guides the user to create an API key in the Agent Breach app, store it in the AGENT_BREACH_API_KEY environment variable, and checks the connection with get_usage_limits. Use when the user installs the Agent Breach plugin, asks how to connect or authenticate it, or when an Agent Breach tool fails with 401, "unauthorized" or "server unavailable".
+description: Connects Codex to Agent Breach and the local absec scanner. Guides the user to create an API key in the Agent Breach app, store it in the AGENT_BREACH_API_KEY environment variable, check the connection with get_usage_limits, and install Node 20+ and the optional absec engines (gitleaks, osv-scanner, opengrep). Use when the user installs the Agent Breach plugin, asks how to connect or authenticate it, when an Agent Breach tool fails with 401, "unauthorized" or "server unavailable", or when absec reports an engine as not_assessed.
 ---
 
 # Set up Agent Breach in Codex
@@ -40,6 +40,20 @@ In the new session, call `get_usage_limits` again and report the result. If it s
 - `codex mcp list` should show `agent-breach` with bearer token env var `AGENT_BREACH_API_KEY` and status `enabled`.
 - A 401 means the key is wrong, revoked or not exported in that shell (`echo $AGENT_BREACH_API_KEY | cut -c1-3` should print `ab_`).
 - If the user works in an organization workspace, the key acts for the account that created it.
+
+## 5. Local code scanning (absec)
+
+The plugin also runs the `absec` MCP server locally for the `code-scan` skill. It needs no API key.
+
+- **Node.js 20 or later** (`node --version`). Codex starts it with `npx -y @agentbreach/absec-mcp@0.2.0` on first use.
+- It scans the Codex session's working directory. To scan another folder, set `ABSEC_WORKSPACE` to it before starting Codex.
+- Optional engines widen coverage. Without them, absec reports them as `not_assessed` and keeps its native web-app rules:
+  - gitleaks (secrets): `brew install gitleaks`, or see https://github.com/gitleaks/gitleaks
+  - osv-scanner (vulnerable dependencies): `brew install osv-scanner`, or see https://github.com/google/osv-scanner
+  - opengrep (static analysis): see https://github.com/opengrep/opengrep
+- Check it with the `list_rules` tool of the `absec` server.
+
+Only suggest installs; let the user run them.
 
 ## Rules
 
