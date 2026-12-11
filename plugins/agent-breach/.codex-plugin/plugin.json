@@ -1,0 +1,41 @@
+{
+  "name": "agent-breach",
+  "version": "0.1.0",
+  "description": "Test the web apps and APIs you are authorized to test with Agent Breach, read evidence-backed findings, fix them in your code with a regression test, and request a retest, from Codex.",
+  "author": {
+    "name": "Agent Breach",
+    "email": "support@agentbreach.com",
+    "url": "https://agentbreach.com"
+  },
+  "homepage": "https://agentbreach.com",
+  "repository": "https://github.com/AgentBreach/agent-breach-codex-plugin",
+  "license": "MIT",
+  "keywords": ["security", "dast", "api-security", "mcp", "appsec"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Agent Breach",
+    "shortDescription": "Security tests with proof",
+    "longDescription": "Agent Breach tests running web apps and APIs (not source files) and keeps a replayable proof for each confirmed finding. From Codex you can plan a test of an app you are authorized to test, read findings with their recorded proof, fix them in your code with a fix kit and a regression test, and get the link to retest. Nothing starts from Codex: scans and retests begin only when you confirm them in the Agent Breach app. Scans, evidence and models stay on Agent Breach infrastructure in the EU.",
+    "developerName": "Agent Breach",
+    "category": "Coding",
+    "capabilities": ["Read"],
+    "websiteURL": "https://agentbreach.com",
+    "supportURL": "https://agentbreach.com",
+    "privacyPolicyURL": "https://agentbreach.com/privacy-policy",
+    "termsOfServiceURL": "https://agentbreach.com/terms",
+    "defaultPrompt": [
+      "Set up Agent Breach and check my API key.",
+      "Plan an Agent Breach test of my preview URL.",
+      "Fix my open Agent Breach findings in this repo."
+    ],
+    "brandColor": "#2B8AC6",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/setup/SKILL.md"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 191 64">
+  <defs>
+    <style>
+      .text-main { font-family: Inter, Arial, Helvetica, sans-serif; font-weight: 600; fill: #1F2937; }
+      .shield { fill: none; stroke: #2B8AC6; stroke-width: 3; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <!-- Shield Icon -->
+  <path class="shield"
+        d="M27 8
+           L39 13
+           L39 29
+           C39 40 32 48 27 51
+           C23 48 16 40 16 29
+           L16 13 Z" />
+
+  <!-- Text -->
+  <text x="50" y="35" font-size="21" class="text-main">
+    Agent Breach
+  </text>
+</svg>

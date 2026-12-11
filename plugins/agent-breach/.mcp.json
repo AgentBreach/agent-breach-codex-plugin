@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "agent-breach": {
+      "type": "http",
+      "url": "https://api.agentbreach.com/api/v1/mcp",
+      "bearer_token_env_var": "AGENT_BREACH_API_KEY"
+    }
+  }
+}
