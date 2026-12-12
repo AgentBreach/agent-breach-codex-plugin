@@ -1,11 +1,11 @@
 ---
 name: setup
-description: Connects Codex to Agent Breach and the local absec scanner. Guides the user to create an API key in the Agent Breach app, store it in the AGENT_BREACH_API_KEY environment variable, check the connection with get_usage_limits, and install Node 20+ and the optional absec engines (gitleaks, osv-scanner, opengrep). Use when the user installs the Agent Breach plugin, asks how to connect or authenticate it, when an Agent Breach tool fails with 401, "unauthorized" or "server unavailable", or when absec reports an engine as not_assessed.
+description: Connects Codex to Agent Breach and the local absec scanner. Guides the user through the one-click browser sign-in (OAuth, `codex mcp login agent-breach`), with an API key as the fallback for CI and headless runs, checks the connection with get_usage_limits, and install Node 20+ and the optional absec engines (gitleaks, osv-scanner, opengrep). Use when the user installs the Agent Breach plugin, asks how to connect or authenticate it, when an Agent Breach tool fails with 401, "unauthorized" or "server unavailable", or when absec reports an engine as not_assessed.
 ---
 
 # Set up Agent Breach in Codex
 
-Agent Breach tests running web apps and APIs that the user is authorized to test, and keeps a replayable proof for each confirmed finding. This plugin connects Codex to the Agent Breach MCP server at `https://api.agentbreach.com/api/v1/mcp`. The server reads the API key from the `AGENT_BREACH_API_KEY` environment variable and sends it as a bearer token.
+Agent Breach tests running web apps and APIs that the user is authorized to test, and keeps a replayable proof for each confirmed finding. This plugin connects Codex to the Agent Breach MCP server at `https://api.agentbreach.com/api/v1/mcp`. The user signs in with their Agent Breach account in the browser (OAuth); Codex stores the token.
 
 ## 1. Check whether it already works
 
@@ -14,36 +14,39 @@ Call the `get_usage_limits` tool of the `agent-breach` MCP server.
 - If it returns plan and usage data: the connection works. Summarize the plan and remaining scans in one or two lines and stop.
 - If the tool is missing, returns 401, or the server fails to start: continue below.
 
-## 2. Create an API key
+## 2. Sign in
 
-Tell the user to:
-
-1. Sign in at https://agentbreach.com and open **Settings** (https://agentbreach.com/dashboard/settings), section **API keys**.
-2. Create a key (it starts with `ab_`) and copy it. It is shown once.
-
-Never ask the user to paste the key into the chat, and never write it into files in the repository.
-
-## 3. Store the key in the environment
-
-The key must be in the environment of the process that starts Codex (terminal, IDE or Codex app). Suggest the line for their shell profile, for example `~/.zshrc` or `~/.bashrc`:
+Installing the plugin normally opens the browser for sign-in. If it did not, or the sign-in expired or was disconnected, ask the user to run this in a terminal:
 
 ```bash
-export AGENT_BREACH_API_KEY="ab_..."
+codex mcp login agent-breach
 ```
 
-Then they open a new terminal (or restart the IDE or Codex app) and start a new Codex session, so the MCP server picks up the variable. On Windows PowerShell: `setx AGENT_BREACH_API_KEY "ab_..."`, then reopen the terminal.
+The browser opens Agent Breach: the user signs in if needed, picks the workspace Codex may read and presses **Allow**. Never ask the user to paste a token or key into the chat.
 
-## 4. Verify
+## 3. Verify
 
-In the new session, call `get_usage_limits` again and report the result. If it still fails:
+Call `get_usage_limits` again and report the result. If it still fails:
 
-- `codex mcp list` should show `agent-breach` with bearer token env var `AGENT_BREACH_API_KEY` and status `enabled`.
-- A 401 means the key is wrong, revoked or not exported in that shell (`echo $AGENT_BREACH_API_KEY | cut -c1-3` should print `ab_`).
-- If the user works in an organization workspace, the key acts for the account that created it.
+- `codex mcp list` should show `agent-breach` with status `enabled` and auth `OAuth`.
+- A 401 means the sign-in expired or was disconnected in Agent Breach (**Settings > Security > Connected apps**). Run `codex mcp login agent-breach` again.
+- The connection only sees the workspace picked at sign-in. To switch, disconnect it in Agent Breach and sign in again.
+
+## 4. CI and headless runs (fallback)
+
+Without a browser, the user creates an API key in **Settings > Security > API keys** (it starts with `ab_`, shown once; Growth plan or higher), exports it as `AGENT_BREACH_API_KEY` in the environment that starts Codex, and adds a separate server to `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.agent-breach-ci]
+url = "https://api.agentbreach.com/api/v1/mcp"
+bearer_token_env_var = "AGENT_BREACH_API_KEY"
+```
+
+Never write the key into files in the repository.
 
 ## 5. Local code scanning (absec)
 
-The plugin also runs the `absec` MCP server locally for the `code-scan` skill. It needs no API key.
+The plugin also runs the `absec` MCP server locally for the `code-scan` skill. It needs no account.
 
 - **Node.js 20 or later** (`node --version`). Codex starts it with `npx -y @agentbreach/absec-mcp@0.2.0` on first use.
 - It scans the Codex session's working directory. To scan another folder, set `ABSEC_WORKSPACE` to it before starting Codex.

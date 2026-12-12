@@ -15,7 +15,7 @@ A code finding is a suspicion; a runtime finding with recorded proof is evidence
 
 | Skill | What it does |
 |-------|--------------|
-| `setup` | Create an API key, store it in `AGENT_BREACH_API_KEY`, verify with `get_usage_limits`; check Node 20+ and the optional absec engines. Runs after install. |
+| `setup` | Sign in to Agent Breach in the browser (one click), verify with `get_usage_limits`; check Node 20+ and the optional absec engines. API key fallback for CI. Runs after install. |
 | `code-scan` | Scans changed code with absec (`review_diff`, `review_file`, `review_paths`), explains each finding, fixes real ones with `explain_finding` and `apply_fix_preview`, rescans (at most 3 rounds), and reports engines that were `not_assessed`. |
 | `prove` | For code findings marked `needs_runtime_proof`, plans an Agent Breach test of your running app with `plan_scan` and gives you the link to start it. |
 | `test-app` | Turns "test my preview at https://..." into a read-only plan with `plan_scan` and gives you the link to start it. |
@@ -43,18 +43,27 @@ codex plugin add agent-breach@agent-breach
 
 Or, in an interactive Codex session, run `/plugins` and install **Agent Breach** from the `agent-breach` marketplace. Start a new session afterwards.
 
-### API key
+### Sign in
 
-1. Sign in at [agentbreach.com](https://agentbreach.com), open **Settings > API keys** and create a key (it starts with `ab_`).
-2. Export it in the shell profile that starts Codex, then open a new terminal (or restart your IDE or the Codex app):
+Installing the plugin starts the Agent Breach sign-in: your browser opens Agent Breach, you sign in if needed, pick the workspace Codex may read and press **Allow**. Codex stores the token; there is no key to copy. If the browser did not open, run:
 
 ```bash
-export AGENT_BREACH_API_KEY="ab_..."
+codex mcp login agent-breach
 ```
 
-3. Ask Codex: "Set up Agent Breach and check my API key." The `setup` skill calls `get_usage_limits` to confirm.
+The connection is read-only, limited to the workspace you picked, and listed under **Settings > Security > Connected apps** in Agent Breach, where you can disconnect it at any time. Ask Codex "Set up Agent Breach" to check it with `get_usage_limits`.
 
-The plugin sends the key as `Authorization: Bearer` through Codex's `bearer_token_env_var`; the key is never written to disk by the plugin.
+### CI and headless runs (API key)
+
+Without a browser, use an API key (Growth plan or higher). Create one under **Settings > Security > API keys** (it starts with `ab_`), export it, and add a separate server in `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.agent-breach-ci]
+url = "https://api.agentbreach.com/api/v1/mcp"
+bearer_token_env_var = "AGENT_BREACH_API_KEY"
+```
+
+The key is read from the environment and never written to disk by the plugin.
 
 ### Local scanning engines (optional)
 
@@ -72,12 +81,11 @@ The plugin never scans on its own. To have Codex run `code-scan` after it modifi
 
 ### MCP only (without the plugin)
 
-If you only want the tools, add this to `~/.codex/config.toml`:
+If you only want the tools, add this to `~/.codex/config.toml`, then run `codex mcp login agent-breach`:
 
 ```toml
 [mcp_servers.agent-breach]
 url = "https://api.agentbreach.com/api/v1/mcp"
-bearer_token_env_var = "AGENT_BREACH_API_KEY"
 
 [mcp_servers.absec]
 command = "npx"
