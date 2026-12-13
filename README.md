@@ -129,3 +129,11 @@ Codex is a product of OpenAI. This plugin is published by Agent Breach and is no
 ## License
 
 [MIT](LICENSE)
+
+## Directory edition (cloud only)
+
+`cloud/agent-breach/` is the package submitted to the OpenAI plugin directory (ChatGPT and Codex). It connects only to the Agent Breach remote server, with no local absec server, and uses the portable `plugin.json` and `mcp.json` format. Build the upload ZIP with:
+
+```bash
+bash scripts/build-cloud-zip.sh
+```

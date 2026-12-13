@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "agent-breach": {
+      "type": "streamable-http",
+      "url": "https://api.agentbreach.com/api/v1/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://api.agentbreach.com/api/v1/oauth/authorize",
+            "tokenUrl": "https://api.agentbreach.com/api/v1/oauth/token",
+            "registrationUrl": "https://api.agentbreach.com/api/v1/oauth/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "defaultScopes": ["mcp:read"]
+          }
+        }
+      }
+    }
+  }
+}
