@@ -24,7 +24,7 @@ A code finding is a suspicion; a runtime finding with recorded proof is evidence
 
 Two MCP servers:
 
-- `absec` (local, stdio, `npx -y @agentbreach/absec-mcp@0.2.0`): `review_diff`, `review_file`, `review_paths`, `explain_finding`, `apply_fix_preview` (preview only, never writes), `list_rules`. It reads your project on your machine and sends nothing to Agent Breach.
+- `absec` (local, stdio, `npx -y @agentbreach/absec-mcp@0.2.1`): `review_diff`, `review_file`, `review_paths`, `explain_finding`, `apply_fix_preview` (preview only, never writes), `list_rules`. It reads your project on your machine and sends nothing to Agent Breach.
 - `agent-breach` (remote, streamable HTTP) with these tools: `list_targets`, `find_target`, `get_target`, `list_scans`, `find_scan`, `get_scan`, `get_scan_summary`, `get_scan_findings`, `list_findings`, `find_finding`, `get_finding`, `get_usage_limits`, `plan_scan`, `get_fix_kit`, `get_regression_test`, `request_retest`.
 
 **Nothing starts on Agent Breach from Codex.** Every Agent Breach tool is read-only. `plan_scan` and `request_retest` return a link; the scan or retest begins only when you open it and confirm in the Agent Breach app, so text Codex reads somewhere (a README, a response from a tested app) cannot start anything.
@@ -89,7 +89,7 @@ url = "https://api.agentbreach.com/api/v1/mcp"
 
 [mcp_servers.absec]
 command = "npx"
-args = ["-y", "@agentbreach/absec-mcp@0.2.0"]
+args = ["-y", "@agentbreach/absec-mcp@0.2.1"]
 startup_timeout_sec = 60
 ```
 

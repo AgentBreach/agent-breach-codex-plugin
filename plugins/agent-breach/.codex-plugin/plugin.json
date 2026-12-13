@@ -1,6 +1,6 @@
 {
   "name": "agent-breach",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Scan your code locally with absec, then prove what matters: test the web apps and APIs you are authorized to test with Agent Breach, read evidence-backed findings, fix them with a regression test, and request a retest, from Codex.",
   "author": {
     "name": "Agent Breach",

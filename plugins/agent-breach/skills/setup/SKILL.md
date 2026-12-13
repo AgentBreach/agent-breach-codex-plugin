@@ -48,7 +48,7 @@ Never write the key into files in the repository.
 
 The plugin also runs the `absec` MCP server locally for the `code-scan` skill. It needs no account.
 
-- **Node.js 20 or later** (`node --version`). Codex starts it with `npx -y @agentbreach/absec-mcp@0.2.0` on first use.
+- **Node.js 20 or later** (`node --version`). Codex starts it with `npx -y @agentbreach/absec-mcp@0.2.1` on first use.
 - It scans the Codex session's working directory. To scan another folder, set `ABSEC_WORKSPACE` to it before starting Codex.
 - Optional engines widen coverage. Without them, absec reports them as `not_assessed` and keeps its native web-app rules:
   - gitleaks (secrets): `brew install gitleaks`, or see https://github.com/gitleaks/gitleaks

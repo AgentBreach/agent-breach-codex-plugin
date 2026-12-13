@@ -5,7 +5,7 @@ description: Scans the user's changed source code locally with the absec MCP ser
 
 # Scan code locally with absec
 
-absec runs on the user's machine through the `absec` MCP server (`npx -y @agentbreach/absec-mcp@0.2.0`, Node 20 or later). It reads files in the project; nothing is sent to Agent Breach. It scans the Codex session's working directory, or `ABSEC_WORKSPACE` when that is set; most tools also accept a `workspace` argument.
+absec runs on the user's machine through the `absec` MCP server (`npx -y @agentbreach/absec-mcp@0.2.1`, Node 20 or later). It reads files in the project; nothing is sent to Agent Breach. It scans the Codex session's working directory, or `ABSEC_WORKSPACE` when that is set; most tools also accept a `workspace` argument.
 
 This is source analysis. It finds suspicions in code; it cannot prove that a running app is exploitable. For that, see step 5 and the `prove` skill.
 
